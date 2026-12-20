@@ -1,4 +1,4 @@
-KS NEWS ACCESSIBLE 0.2.5 para NVDA
+KS NEWS ACCESSIBLE 0.2.7 para NVDA
 Agregador simples de notícias, com janela própria e modo invisível.
 As manchetes vêm da página que você cadastrou, a inicial ou a editoria,
 na ordem dos destaques dela. O feed RSS só entra como reserva.
@@ -10,7 +10,7 @@ pelas manchetes de qualquer janela só pela voz, continua como segunda
 opção, com teclas novas. As antigas Insert mais Alt saíram.
 
 COMO INSTALAR
-Instale o arquivo ksNewsAccessible-0.2.5.nvda-addon pelo NVDA e
+Instale o arquivo ksNewsAccessible-0.2.7.nvda-addon pelo NVDA e
 reinicie o NVDA. Instalando por cima da versão anterior, os seus
 sites cadastrados continuam guardados. Já vêm cadastrados: G1, BBC News Brasil, CNN Brasil, Metrópoles,
 Poder360, O Antagonista e GE Globo Esporte. Para quem já tinha sites
@@ -44,15 +44,21 @@ Control mais Tab percorre tudo que está aberto, em ciclo: a lista, a
 matéria 1, a matéria 2, a matéria 3, e de volta para a lista. Control
 mais Shift mais Tab faz o caminho contrário. Ele anuncia o número
 certo e o título de cada matéria, e anuncia a lista ao voltar para ela.
-Control mais W fecha uma aba de matéria por vez. Ele anuncia só: aba
-fechada, sem repetir o título da notícia. Fechando a última aba, você
-volta para a lista de manchetes.
+Control mais F4 fecha a aba da matéria que está aberta, uma por vez,
+mesmo com muitas matérias abertas. Ele anuncia só: aba fechada, sem
+repetir o título da notícia. Fechando a última aba, você volta para a
+lista de manchetes. Com o foco na lista, sem matéria em foco, Control
+mais F4 fecha a janela principal, anunciando o fechamento, sem apagar
+os sites cadastrados.
 Control mais C copia a notícia. Na matéria, copia o texto inteiro, ou
 só a parte selecionada. Na lista de manchetes, copia o título, o site
 e o link.
-Escape volta um passo por vez: da matéria para as manchetes, das
-manchetes para os sites, e dos sites fecha a janela, apagando as
-matérias abertas. O botão Fechar e o Alt mais F4 fecham a janela de vez.
+Escape não fecha nada: só volta um passo por vez, da matéria para as
+manchetes e das manchetes para os sites. Nos sites, ele só avisa que
+você já está na lista de sites, sem fechar o programa por acidente.
+Para fechar a janela, use Control mais F4 na lista, o botão Fechar,
+o Alt mais F4 ou Control mais Alt mais Shift mais I para o modo
+invisível.
 F1 abre a ajuda com todas as teclas. Escape fecha a ajuda.
 Tab passeia pelos botões: Cadastrar sites, Copiar notícia, Salvar
 notícia, Notícias anteriores, Ajuda e Fechar. Os atalhos dos botões são
@@ -156,4 +162,4 @@ editorias e sem histórico.
 Se alguma coisa falhar, anote o anúncio exato do NVDA e me mande, que a
 gente corrige a partir dele.
 
-Novidade da 0.2.5: versão de publicação na loja de complementos do NVDA, sem mudança de uso em relação à 0.2.4. na 0.2.4 a matéria da manchete onde você para na lista é pré-carregada em segundo plano, para abrir na hora ao dar Enter. A abertura ficou mais rápida também em páginas grandes de portal e em matérias curtas.
+Novidade da 0.2.7: a tecla Control mais W saiu e não fecha mais aba nem janela. Fechar aba fica só no Control mais F4, uma por vez e, na lista, o Control mais F4 fecha a janela; o Escape só volta um passo, sem fechar o programa por acidente. A 0.2.5 era a versão de publicação na loja de complementos do NVDA, sem mudança de uso em relação à 0.2.4. na 0.2.4 a matéria da manchete onde você para na lista é pré-carregada em segundo plano, para abrir na hora ao dar Enter. A abertura ficou mais rápida também em páginas grandes de portal e em matérias curtas.

@@ -7,8 +7,8 @@
 # Modo principal, janela própria (menu Ferramentas do NVDA ou
 # Control+Alt+Shift+I): lista de sites só com setas, Enter lista as
 # manchetes, Enter na manchete abre a matéria em aba. Control+Tab alterna
-# entre a lista e as matérias, Control+W fecha uma aba por vez e Escape
-# volta um passo por vez até fechar a janela. Botões com Tab: cadastrar
+# entre a lista e as matérias, Control+F4 fecha uma aba
+# por vez e Escape só volta um passo, sem fechar a janela. Botões com Tab: cadastrar
 # sites, copiar notícia, salvar notícia, notícias anteriores e ajuda.
 #
 # Modo invisível, segunda opção, de qualquer janela do Windows, só pela
@@ -1809,7 +1809,8 @@ class JanelaPrincipal(wx.Dialog):
 
 	Lista única só com setas: primeiro os sites, Enter lista as
 	manchetes, Enter na manchete abre a matéria em aba. Control+Tab
-	alterna entre a lista e as matérias. Escape volta um passo por vez.
+	alterna entre a lista e as matérias. Control+F4
+	fecha uma aba por vez. Escape só volta um passo, sem fechar.
 	"""
 
 	def __init__(self, parent, plugin, ao_fechar):
@@ -1828,6 +1829,25 @@ class JanelaPrincipal(wx.Dialog):
 		self._criar_controles()
 		self.SetSize((820, 620))
 		self.CentreOnScreen()
+		# No Windows, o Escape numa janela de diálogo é desviado pelo
+		# gerenciador de diálogos para o comando de cancelar antes de
+		# chegar ao EVT_CHAR_HOOK: na lista ele fechava a janela
+		# inteira de uma vez, e no texto da matéria ele era engolido
+		# pelo campo de texto e não fazia nada. Por isso o Escape
+		# padrão de cancelar fica desligado e as teclas de fechar e
+		# voltar entram por tabela de aceleradores, que o Windows
+		# entrega direto para esta janela, esteja o foco onde estiver.
+		self.SetEscapeId(wx.ID_NONE)
+		self._id_escape = wx.NewIdRef()
+		self._id_ctrl_f4 = wx.NewIdRef()
+		self.SetAcceleratorTable(wx.AcceleratorTable([
+			wx.AcceleratorEntry(wx.ACCEL_NORMAL, wx.WXK_ESCAPE, self._id_escape),
+			wx.AcceleratorEntry(wx.ACCEL_CTRL, wx.WXK_F4, self._id_ctrl_f4),
+		]))
+		self.Bind(wx.EVT_MENU, lambda evento: self._escape(), id=self._id_escape)
+		self.Bind(
+			wx.EVT_MENU, lambda evento: self.fechar_aba_ou_janela(),
+			id=self._id_ctrl_f4)
 		self.Bind(wx.EVT_CHAR_HOOK, self._ao_teclar)
 		self.Bind(wx.EVT_CLOSE, self._ao_fechar_janela)
 
@@ -2097,6 +2117,21 @@ class JanelaPrincipal(wx.Dialog):
 		self._mostrar_aba(indice, anunciar=False)
 		ui.message("Aba fechada.")
 
+	def fechar_aba_ou_janela(self):
+		"""Control+F4: fecha a aba da matéria em foco, uma por vez.
+
+		Com muitas matérias abertas, cada aperto fecha uma aba,
+		anunciando só "Aba fechada.", até acabarem. Com o foco na
+		lista principal, sem matéria em foco, fecha a janela
+		principal anunciando o fechamento. Os sites cadastrados
+		ficam guardados; só as matérias abertas são apagadas.
+		"""
+		if self.visao == "materia" and self.abas:
+			self.fechar_aba_atual()
+			return
+		self.fechar()
+		ui.message("Janela fechada. Modo invisível.")
+
 	# -- botões ------------------------------------------------------------
 
 	def _texto_atual(self):
@@ -2223,6 +2258,12 @@ class JanelaPrincipal(wx.Dialog):
 		self.fechar()
 
 	def _escape(self):
+		# Escape não fecha mais nada: só volta um passo. Da matéria
+		# para as manchetes, das manchetes para os sites, e nos sites
+		# só anuncia onde já está, sem fechar o programa por acidente.
+		# Fechar aba é Control+F4; fechar a janela é
+		# Control+F4 na lista, o botão Fechar, Alt+F4 ou
+		# Control+Alt+Shift+I para o modo invisível.
 		if self.visao == "materia":
 			self.mostrar_lista()
 			return
@@ -2231,8 +2272,9 @@ class JanelaPrincipal(wx.Dialog):
 			self.mostrar_sites(selecionar=selecionar)
 			ui.message("Sites cadastrados.")
 			return
-		self.fechar()
-		ui.message("Janela fechada. Modo invisível.")
+		ui.message(
+			"Já está na lista de sites. "
+			"Control mais F4 fecha a janela.")
 
 	def _ao_teclar(self, evento):
 		codigo = evento.GetKeyCode()
@@ -2245,8 +2287,8 @@ class JanelaPrincipal(wx.Dialog):
 		if evento.ControlDown() and codigo == wx.WXK_TAB:
 			self.alternar_visao(-1 if evento.ShiftDown() else 1)
 			return
-		if evento.ControlDown() and codigo in (ord("W"), ord("w")):
-			self.fechar_aba_atual()
+		if evento.ControlDown() and codigo == wx.WXK_F4:
+			self.fechar_aba_ou_janela()
 			return
 		if evento.ControlDown() and codigo in (ord("C"), ord("c")):
 			if self.visao == "materia" and self.abas:
@@ -2830,9 +2872,9 @@ Na lista de sites, Enter lista as manchetes do site escolhido.
 Na lista de manchetes, Enter abre a matéria em texto limpo, numa aba.
 Control mais Tab alterna entre a lista e as matérias abertas, passando de uma matéria para outra.
 Control mais Shift mais Tab faz o caminho contrário.
-Control mais W fecha uma aba de matéria por vez. Ele anuncia só: aba fechada.
+Control mais F4 fecha a aba da matéria que está aberta, uma por vez, mesmo com muitas matérias abertas. Ele anuncia só: aba fechada. Com o foco na lista, sem matéria em foco, Control mais F4 fecha a janela principal, anunciando o fechamento, sem apagar os sites cadastrados.
 Control mais C copia a notícia: na matéria, copia o texto, ou só a parte selecionada; na lista de manchetes, copia o título, o site e o link.
-Escape volta um passo por vez: da matéria para as manchetes, das manchetes para os sites, e dos sites fecha a janela.
+Escape não fecha nada: só volta um passo por vez, da matéria para as manchetes e das manchetes para os sites. Nos sites, ele só avisa que você já está na lista de sites, sem fechar o programa por acidente. Para fechar a janela, use Control mais F4 na lista, o botão Fechar, Alt mais F4 ou Control mais Alt mais Shift mais I para o modo invisível.
 F1 abre esta ajuda.
 Tab passeia pelos botões: Cadastrar sites, Copiar notícia, Salvar notícia, Notícias anteriores, Ajuda e Fechar.
 Salvar notícia guarda o texto num arquivo na pasta Downloads, com o título da notícia como nome do arquivo.

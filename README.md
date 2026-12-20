@@ -22,8 +22,8 @@ Abre pelo menu do NVDA, em Ferramentas, na entrada KS NEWS ACCESSIBLE, ou de qua
 - Setas passeiam pela lista de sites; Enter lista as manchetes do site.
 - Enter na manchete abre a matéria em aba de texto limpo.
 - **Control+Tab** percorre tudo que está aberto, em ciclo: a lista e cada matéria. **Control+Shift+Tab** faz o caminho contrário.
-- **Control+W** fecha uma aba de matéria por vez, anunciando só: aba fechada.
-- **Escape** volta um passo por vez: da matéria para as manchetes, das manchetes para os sites, e dos sites fecha a janela.
+- **Control+F4** fecha a aba da matéria aberta, uma por vez, mesmo com muitas matérias abertas, anunciando só: aba fechada. Na lista, sem matéria em foco, fecha a janela principal anunciando o fechamento, sem apagar os sites cadastrados.
+- **Escape** não fecha nada: só volta um passo por vez, da matéria para as manchetes e das manchetes para os sites, sem fechar o programa por acidente.
 - **Tab** passeia pelos botões: Cadastrar sites, Copiar notícia, Salvar notícia, Notícias anteriores, Ajuda e Fechar.
 - **F1** abre a ajuda com todas as teclas.
 
@@ -81,8 +81,8 @@ Open it from the NVDA menu, Tools, KS NEWS ACCESSIBLE, or from any window with *
 - Arrow keys move through the site list; Enter lists the site's headlines.
 - Enter on a headline opens the article as clean text in a tab.
 - **Control+Tab** cycles through everything open: the list and each article. **Control+Shift+Tab** goes the other way.
-- **Control+W** closes one article tab at a time.
-- **Escape** steps back one level at a time: article to headlines, headlines to sites, sites closes the window.
+- **Control+F4** closes the open article tab, one at a time, even with many articles open. On the list, with no article focused, it closes the main window and announces it, without deleting registered sites.
+- **Escape** closes nothing: it only steps back one level at a time, article to headlines and headlines to sites, without closing the program by accident.
 - **Tab** moves through the buttons: Register sites, Copy story, Save story, Older stories, Help and Close.
 - **F1** opens help with all keys.
 
